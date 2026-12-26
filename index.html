@@ -207,6 +207,7 @@
   }
 
   function renderHome(){
+    if(!Q.length){$('#home').innerHTML='<div class="empty" style="grid-column:1/-1">Môn này chưa có câu hỏi, sẽ được bổ sung sau.</div>';return}
     $('#home').innerHTML=[{id:0,title:'Tất cả các chương'}].concat(CH).map(c=>{
       const qs=Q.filter(q=>!c.id||q.ch===c.id);
       const d=qs.filter(q=>saved[q.n]&&saved[q.n].sub).length, g=qs.filter(q=>saved[q.n]&&saved[q.n].ok).length;
@@ -231,7 +232,7 @@
     $('#home').style.display=home?'':'none';
     ['#toolbar','#list','#pager'].forEach(x=>$(x).style.display=home?'none':'');
     if(home){
-      $('#unitTitle').textContent='Chọn chương để làm bài';
+      $('#unitTitle').textContent=Q.length?'Chọn chương để làm bài':SUB.name;
       
       renderHome();drawer();
       if(!keepScroll)window.scrollTo({top:0});
